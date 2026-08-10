@@ -1,0 +1,29 @@
+model: MACE
+num_channels: 32
+num_interactions: 3
+max_L: 1
+r_max: 4.0
+name: mace_run_3
+model_dir: mace_models_3
+log_dir: mace_models_3
+checkpoints_dir: mace_models_3
+results_dir: mace_models_3
+train_file: ./train.xyz
+valid_fraction: 0.1
+energy_key: energy_exp
+device: cpu
+batch_size: 10
+max_num_epochs: 100
+swa: true
+seed: 123
+E0s:
+  6: 0
+  8: 0
+  1: 0
+  17: 0
+  7: 0
+  53: 0
+  16: 0
+  15: 0
+  9: 0
+  35: 0

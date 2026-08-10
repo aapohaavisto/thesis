@@ -1,0 +1,31 @@
+from ase.io import read, write
+
+def rename_energy_field(input_file, output_file):
+    """
+    Rename 'energy' field to 'energy_calc' in XYZ files.
+    Since 'energy' is special (get_total_energy()), we need to move it to info.
+    """
+    # Read all structures
+    atoms_list = read(input_file, index=":")
+    
+    # Rename the field in each structure
+    for atoms in atoms_list:
+        # Get the total energy (special field)
+        total_energy = atoms.get_total_energy()
+        
+        # Store it in info with new name
+        atoms.info['energy_exp'] = total_energy
+        
+        # Optionally remove old energy from info if it exists
+        if 'energy' in atoms.info:
+            atoms.info.pop('energy')
+        
+        print(f"Structure energy: {total_energy:.6f} -> stored as 'energy_calc'")
+    
+    # Write to new file
+    write(output_file, atoms_list)
+    print(f"\nSaved {len(atoms_list)} structures to {output_file}")
+
+# Usage
+rename_energy_field("train_ext.xyz", "train_ext.xyz")
+rename_energy_field("test_ext.xyz", "test_ext.xyz")
